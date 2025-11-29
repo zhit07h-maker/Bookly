@@ -1,0 +1,142 @@
+<!-- Reusable Sidebar Component -->
+<div class="sidebar">
+    <h2><i class="bi bi-shield-check"></i> Admin Panel</h2>
+    
+    <!-- Navigation Links -->
+    <nav class="sidebar-nav">
+        <a href="#" onclick="showSection('dashboard-section')" class="nav-link" data-section="dashboard">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a href="#" onclick="showSection('user-section')" class="nav-link active" data-section="users">
+            <i class="bi bi-people"></i> Manage Users
+        </a>
+        <a href="#" onclick="showSection('product-section')" class="nav-link" data-section="products">
+            <i class="bi bi-box-seam"></i> Manage Products
+        </a>
+        <a href="#" onclick="showSection('orders-section')" class="nav-link" data-section="orders">
+            <i class="bi bi-cart-check"></i> Orders
+        </a>
+        <a href="#" onclick="showSection('analytics-section')" class="nav-link" data-section="analytics">
+            <i class="bi bi-graph-up"></i> Analytics
+        </a>
+    </nav>
+    
+    <hr style="border-color: #495057; margin: 20px 15px;">
+    
+    <!-- Utility Links -->
+    <div class="sidebar-utilities">
+        <a href="#" onclick="exportData()" title="Export Data" class="utility-link">
+            <i class="bi bi-download"></i> Export Data
+        </a>
+        <a href="#" onclick="document.getElementById('importFile').click()" title="Import Data" class="utility-link">
+            <i class="bi bi-upload"></i> Import Data
+        </a>
+        <a href="#" onclick="showSettings()" title="Settings" class="utility-link">
+            <i class="bi bi-gear"></i> Settings
+        </a>
+        <a href="#" onclick="clearAllData()" title="Clear All Data" class="utility-link text-danger">
+            <i class="bi bi-trash"></i> Clear Data
+        </a>
+    </div>
+    
+    <!-- Hidden file input for import -->
+    <input type="file" id="importFile" accept=".json" style="display: none;" onchange="handleFileImport(this)">
+    
+    <!-- Stats Section -->
+    <div class="sidebar-stats">
+        <hr style="border-color: #495057; margin: 20px 15px;">
+        <div class="stat-item">
+            <i class="bi bi-people"></i>
+            <span class="stat-label">Users</span>
+            <span class="stat-value" id="user-count">0</span>
+        </div>
+        <div class="stat-item">
+            <i class="bi bi-box-seam"></i>
+            <span class="stat-label">Products</span>
+            <span class="stat-value" id="product-count">0</span>
+        </div>
+        <div class="stat-item">
+            <i class="bi bi-currency-rupee"></i>
+            <span class="stat-label">Total Value</span>
+            <span class="stat-value" id="total-value">₹0.00</span>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="sidebar-footer">
+        <hr style="border-color: #495057; margin: 20px 15px;">
+        <div class="text-center text-muted small">
+            <p class="mb-1">Hit or Statirnore. All rights reserved.</p>
+            <p class="mb-0">© 2025</p>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Additional styles for enhanced sidebar */
+.sidebar-nav .nav-link {
+    display: block;
+    color: white;
+    padding: 15px 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    margin-bottom: 2px;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+    background: #495057;
+    border-left-color: #007bff;
+    color: white;
+}
+
+.sidebar-utilities .utility-link {
+    display: block;
+    color: #adb5bd;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar-utilities .utility-link:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+}
+
+.sidebar-stats {
+    padding: 0 20px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    color: #adb5bd;
+    font-size: 0.85rem;
+}
+
+.stat-item i {
+    width: 20px;
+    margin-right: 10px;
+    color: #007bff;
+}
+
+.stat-label {
+    flex: 1;
+}
+
+.stat-value {
+    font-weight: 600;
+    color: white;
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 0;
+}
+</style>

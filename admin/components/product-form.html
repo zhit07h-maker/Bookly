@@ -1,0 +1,256 @@
+<!-- Product Management Form Component -->
+<div class="form-container">
+    <div class="form-header">
+        <h4><i class="bi bi-box-seam"></i> Product Form</h4>
+        <p class="text-muted mb-0">Add or edit product information</p>
+    </div>
+    
+    <form id="productForm" class="product-form">
+        <div class="row g-3">
+            <!-- Product Name Field -->
+            <div class="col-md-6">
+                <label for="productName" class="form-label">
+                    <i class="bi bi-tag"></i> Product Name
+                    <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-box"></i></span>
+                    <input 
+                        type="text" 
+                        id="productName" 
+                        class="form-control" 
+                        placeholder="Enter product name" 
+                        required
+                        maxlength="100"
+                        title="Product name is required"
+                    >
+                </div>
+                <div class="form-text">Maximum 100 characters</div>
+            </div>
+            
+            <!-- Product Price Field -->
+            <div class="col-md-6">
+                <label for="productPrice" class="form-label">
+                    <i class="bi bi-currency-rupee"></i> Price
+                    <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input 
+                        type="number" 
+                        id="productPrice" 
+                        class="form-control" 
+                        placeholder="0.00" 
+                        step="0.01" 
+                        min="0" 
+                        max="999999.99"
+                        required
+                        title="Price must be a positive number"
+                    >
+                </div>
+                <div class="form-text">Enter price in Indian Rupees</div>
+            </div>
+            
+            <!-- Product Category Field -->
+            <div class="col-md-6">
+                <label for="productCategory" class="form-label">
+                    <i class="bi bi-collection"></i> Category
+                </label>
+                <select id="productCategory" class="form-select">
+                    <option value="">Select Category</option>
+                    <option value="books">Books</option>
+                    <option value="ebooks">E-Books</option>
+                    <option value="audiobooks">Audio Books</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="subscriptions">Subscriptions</option>
+                    <option value="stationery">Stationery</option>
+                    <option value="gifts">Gifts</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <!-- Product SKU Field -->
+            <div class="col-md-6">
+                <label for="productSKU" class="form-label">
+                    <i class="bi bi-upc"></i> SKU
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                    <input 
+                        type="text" 
+                        id="productSKU" 
+                        class="form-control" 
+                        placeholder="Product SKU"
+                        maxlength="50"
+                        pattern="[A-Za-z0-9-_]+"
+                        title="SKU can contain letters, numbers, hyphens, and underscores"
+                    >
+                </div>
+                <div class="form-text">Unique product identifier</div>
+            </div>
+            
+            <!-- Product Description Field -->
+            <div class="col-12">
+                <label for="productDesc" class="form-label">
+                    <i class="bi bi-card-text"></i> Description
+                    <span class="text-danger">*</span>
+                </label>
+                <textarea 
+                    id="productDesc" 
+                    class="form-control" 
+                    rows="3" 
+                    placeholder="Enter product description"
+                    required
+                    maxlength="500"
+                    title="Product description is required"
+                ></textarea>
+                <div class="form-text">Maximum 500 characters</div>
+            </div>
+            
+            <!-- Stock Quantity Field -->
+            <div class="col-md-4">
+                <label for="productStock" class="form-label">
+                    <i class="bi bi-boxes"></i> Stock Quantity
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-123"></i></span>
+                    <input 
+                        type="number" 
+                        id="productStock" 
+                        class="form-control" 
+                        placeholder="0" 
+                        min="0" 
+                        max="99999"
+                        value="0"
+                    >
+                </div>
+            </div>
+            
+            <!-- Product Status Field -->
+            <div class="col-md-4">
+                <label for="productStatus" class="form-label">
+                    <i class="bi bi-toggle-on"></i> Status
+                </label>
+                <select id="productStatus" class="form-select">
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="discontinued">Discontinued</option>
+                    <option value="out-of-stock">Out of Stock</option>
+                </select>
+            </div>
+            
+            <!-- Featured Product Field -->
+            <div class="col-md-4">
+                <label for="productFeatured" class="form-label">
+                    <i class="bi bi-star"></i> Featured
+                </label>
+                <div class="form-check form-switch mt-2">
+                    <input 
+                        class="form-check-input" 
+                        type="checkbox" 
+                        id="productFeatured"
+                        style="transform: scale(1.2);"
+                    >
+                    <label class="form-check-label" for="productFeatured">
+                        Mark as featured product
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Product Tags Field -->
+            <div class="col-12">
+                <label for="productTags" class="form-label">
+                    <i class="bi bi-tags"></i> Tags
+                </label>
+                <input 
+                    type="text" 
+                    id="productTags" 
+                    class="form-control" 
+                    placeholder="Enter tags separated by commas (e.g., fiction, bestseller, new)"
+                    title="Separate multiple tags with commas"
+                >
+                <div class="form-text">Separate multiple tags with commas</div>
+            </div>
+        </div>
+        
+        <!-- Form Actions -->
+        <div class="form-actions mt-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-plus-circle"></i> Add Product
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-secondary w-100" onclick="resetProductForm()">
+                        <i class="bi bi-arrow-clockwise"></i> Reset
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-outline-danger w-100" onclick="cancelProductEdit()">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+// Reset product form
+function resetProductForm() {
+    const form = document.getElementById('productForm');
+    if (form) {
+        form.reset();
+        // Reset stock to 0
+        document.getElementById('productStock').value = '0';
+        // Reset featured checkbox
+        document.getElementById('productFeatured').checked = false;
+        
+        if (window.productManager) {
+            window.productManager.resetForm();
+        }
+    }
+}
+
+// Cancel product edit
+function cancelProductEdit() {
+    resetProductForm();
+    if (window.productManager) {
+        window.productManager.editProductIndex = null;
+    }
+}
+
+// Auto-generate SKU based on product name
+document.getElementById('productName').addEventListener('input', function() {
+    const name = this.value;
+    const skuField = document.getElementById('productSKU');
+    
+    if (name && !skuField.value) {
+        // Generate SKU from product name
+        const sku = name
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-|-$/g, '')
+            .substring(0, 20);
+        
+        skuField.value = sku.toUpperCase();
+    }
+});
+
+// Character counter for description
+document.getElementById('productDesc').addEventListener('input', function() {
+    const maxLength = 500;
+    const currentLength = this.value.length;
+    const formText = this.nextElementSibling;
+    
+    formText.textContent = `${currentLength}/${maxLength} characters`;
+    
+    if (currentLength > maxLength * 0.9) {
+        formText.classList.add('text-warning');
+    } else {
+        formText.classList.remove('text-warning');
+    }
+});
+</script>

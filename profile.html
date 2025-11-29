@@ -1,0 +1,492 @@
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+  const icon = darkModeToggle.querySelector('i');
+
+  // Helper to update icon
+  function updateIcon(isDark) {
+    if (isDark) {
+      icon.className = 'bi bi-moon-fill';
+      icon.style.color = '#ffd700';
+    } else {
+      icon.className = 'bi bi-moon-stars';
+      icon.style.color = '#222';
+    }
+  }
+
+  // Load dark mode preference
+  let isDark = localStorage.getItem('darkMode') === 'enabled';
+  if (isDark) body.classList.add('dark-mode');
+  updateIcon(isDark);
+
+  // Toggle dark mode
+  darkModeToggle.addEventListener('click', function () {
+    body.classList.toggle('dark-mode');
+    isDark = body.classList.contains('dark-mode');
+    localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+    updateIcon(isDark);
+  });
+});
+</script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Bookly</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="logo1.png">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom mb-4">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <img src="logo2.png" alt="Bookly Logo" style="height: 80px; width: 60px;">
+          shop
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Contact.html">Contact</a>
+            </li>
+          </ul>
+
+            <!-- Dark Mode Toggle Button -->
+            <button id="darkModeToggle" class="btn btn-outline-dark btn-sm ms-3 me-3" title="Toggle dark mode">
+              <i class="bi bi-moon-stars" style="font-size:1rem; vertical-align:middle;"></i>
+        </button>
+    
+             <div id="profileDropdown" class="dropdown me-3" style="display: none;">
+              <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="profileMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                <img id="profileAvatar" src="logo1.png" alt="Profile" class="rounded-circle me-2" width="40" height="39">
+                <span id="profileName" class="fw-semibold"></span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileMenuLink">
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" id="logoutBtn" href="#">Logout</a></li>
+              </ul>
+            </div>
+
+            <!-- Login Link (shown when not logged in) -->
+            <a href="login.html" class="btn btn-outline-primary me-2" id="loginBtn" style="display: none;">Login</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0" id="profileTitle">My Profile</h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Profile Picture Section -->
+                        <div class="text-center mb-4">
+                            <div class="position-relative d-inline-block">
+                                <img id="profileImage" src="images/main-logo.png" alt="Profile Picture"
+                                     class="rounded-circle border" width="120" height="120" style="object-fit: cover;">
+                                <button id="editPhotoBtn" class="btn btn-sm btn-primary position-absolute bottom-0 end-0 rounded-circle"
+                                        style="width: 32px; height: 32px; display: none;">
+                                    <i class="bi bi-camera"></i>
+                                </button>
+                            </div>
+                            <div id="photoUploadSection" class="mt-3" style="display: none;">
+                                <input type="file" id="photoInput" accept="image/*" class="form-control">
+                                <small class="text-muted">Select a profile picture (max 2MB)</small>
+                            </div>
+                        </div>
+
+                        <!-- Profile Form -->
+                        <form id="profileForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="username" class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="username" required readonly>
+                                    <small class="text-muted">Username cannot be changed</small>
+                                </div>
+                                <div class="col-12">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="dateOfBirth">
+                                </div>
+                                <div class="col-12">
+                                    <label for="bio" class="form-label">Bio</label>
+                                    <textarea class="form-control" id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" id="editBtn" class="btn btn-primary">Edit Profile</button>
+                                <div id="saveCancelBtns" style="display: none;">
+                                    <button type="button" id="cancelBtn" class="btn btn-secondary me-2">Cancel</button>
+                                    <button type="submit" class="btn btn-success">Save Changes</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Account Statistics -->
+                <div class="card shadow mt-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Account Statistics</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <h3 class="text-primary mb-1" id="booksRead">0</h3>
+                                    <p class="text-muted mb-0">Books Read</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <h3 class="text-success mb-1" id="reviewsWritten">0</h3>
+                                    <p class="text-muted mb-0">Add to Cart (<span id="cartCount">0</span>)</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <h3 class="text-info mb-1" id="wishlistItems">0</h3>
+                                    <p class="text-muted mb-0">Wishlist (<span id="wishlistCount">0</span>)</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <h3 class="text-warning mb-1" id="memberSince">2024</h3>
+                                    <p class="text-muted mb-0">Member Since</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+     <hr class="my-4">
+      <div class="text-center text-blue-50">
+          © 2025 Hit or Statirnore. All rights reserved.
+        </div>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check authentication
+        function checkAuth() {
+            let user = null;
+            try {
+                user = JSON.parse(sessionStorage.getItem('user'));
+            } catch(e) {}
+            if (!user) {
+                try {
+                    user = JSON.parse(localStorage.getItem('user'));
+                } catch(e) {}
+            }
+            if (!user || !user.username) {
+                window.location.href = 'login.html';
+                return null;
+            }
+            return user;
+        }
+
+        // Load profile data
+        function loadProfile() {
+            const user = checkAuth();
+            if (!user) return;
+
+            // Populate form fields
+            document.getElementById('firstName').value = user.firstName || '';
+            document.getElementById('lastName').value = user.lastName || '';
+            document.getElementById('username').value = user.username;
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('dateOfBirth').value = user.dateOfBirth || '';
+            document.getElementById('bio').value = user.bio || '';
+
+            // Set profile image
+            if (user.avatar) {
+                document.getElementById('profileImage').src = user.avatar;
+            }
+
+            // Populate statistics
+            document.getElementById('booksRead').textContent = user.booksRead || 0;
+            document.getElementById('reviewsWritten').textContent = user.reviewsWritten || 0;
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            document.getElementById('wishlistItems').textContent = wishlist.length;
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            document.getElementById('cartCount').textContent = cart.length;
+            document.getElementById('memberSince').textContent = user.memberSince || new Date().getFullYear();
+
+            // Update navigation
+            document.getElementById('profileName').textContent = user.username;
+            if (user.avatar) {
+                document.getElementById('profileAvatar').src = user.avatar;
+            }
+            document.getElementById('profileDropdown').style.display = 'block';
+
+            // Check if in edit mode
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('edit') === 'true') {
+                enableEditMode();
+            }
+        }
+
+        // Enable edit mode
+        function enableEditMode() {
+            document.getElementById('profileTitle').textContent = 'Edit Profile';
+            document.getElementById('editBtn').style.display = 'none';
+            document.getElementById('saveCancelBtns').style.display = 'block';
+            document.getElementById('editPhotoBtn').style.display = 'block';
+
+            // Enable form fields
+            const inputs = document.querySelectorAll('#profileForm input:not(#username), #profileForm textarea');
+            inputs.forEach(input => input.removeAttribute('readonly'));
+        }
+
+        // Disable edit mode
+        function disableEditMode() {
+            document.getElementById('profileTitle').textContent = 'My Profile';
+            document.getElementById('editBtn').style.display = 'block';
+            document.getElementById('saveCancelBtns').style.display = 'none';
+            document.getElementById('editPhotoBtn').style.display = 'none';
+            document.getElementById('photoUploadSection').style.display = 'none';
+
+            // Disable form fields
+            const inputs = document.querySelectorAll('#profileForm input:not(#username), #profileForm textarea');
+            inputs.forEach(input => input.setAttribute('readonly', 'true'));
+        }
+
+        // Save profile changes
+        function saveProfile() {
+            const user = JSON.parse(sessionStorage.getItem('user'));
+            if (!user) return;
+
+            // Get form data
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            const bio = document.getElementById('bio').value.trim();
+
+            // Get favorite genres
+            const favoriteGenres = [];
+            const genreCheckboxes = document.querySelectorAll('#profileForm input[type="checkbox"]:checked');
+            genreCheckboxes.forEach(checkbox => favoriteGenres.push(checkbox.value));
+
+            // Validate required fields
+            if (!firstName || !lastName || !email) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+
+
+
+
+            // Update user data
+            user.firstName = firstName;
+            user.lastName = lastName;
+            user.email = email;
+            user.phone = phone;
+            user.dateOfBirth = dateOfBirth;
+            user.bio = bio;
+            user.favoriteGenres = favoriteGenres;
+
+            // Save to sessionStorage
+            sessionStorage.setItem('user', JSON.stringify(user));
+
+            // Update users list in localStorage
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userIndex = users.findIndex(u => u.username === user.username);
+            if (userIndex !== -1) {
+                users[userIndex] = user;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            alert('Profile updated successfully!');
+            disableEditMode();
+            loadProfile(); // Reload to show changes
+        }
+
+        // Handle photo upload
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file size (max 2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                alert('File size must be less than 2MB.');
+                return;
+            }
+
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please select a valid image file.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const user = JSON.parse(sessionStorage.getItem('user'));
+                user.avatar = e.target.result;
+                sessionStorage.setItem('user', JSON.stringify(user));
+
+                // Update profile image
+                document.getElementById('profileImage').src = e.target.result;
+                document.getElementById('profileAvatar').src = e.target.result;
+
+                // Hide upload section
+                document.getElementById('photoUploadSection').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Dark mode toggle logic
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const toggleIcon = document.querySelector('#darkModeToggle i');
+
+        function updateToggleIcon(isDark) {
+            if (toggleIcon) {
+                toggleIcon.style.color = isDark ? 'white' : 'black';
+                if (isDark) {
+                    toggleIcon.className = 'bi bi-moon-fill';
+                } else {
+                    toggleIcon.className = 'bi bi-moon-stars';
+                }
+            }
+        }
+
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            updateToggleIcon(true);
+            console.log('Dark mode enabled on page load');
+        } else {
+            updateToggleIcon(false);
+        }
+
+        if (darkModeToggle) {
+            darkModeToggle.addEventListener('click', function() {
+                body.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                updateToggleIcon(isDark);
+
+                // Explicitly change font colors using JS
+                if (isDark) {
+                    document.body.style.color = '#87bde8e8';
+                    document.body.style.backgroundColor = 'black';
+                    localStorage.setItem('darkMode', 'enabled');
+                    console.log('Dark mode enabled');
+                } else {
+                    document.body.style.color = 'black';
+                    document.body.style.backgroundColor = '';
+                    localStorage.setItem('darkMode', 'disabled');
+                    console.log('Dark mode disabled');
+                }
+            });
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfile();
+
+            // Edit button
+            document.getElementById('editBtn').addEventListener('click', enableEditMode);
+
+            // Cancel button
+            document.getElementById('cancelBtn').addEventListener('click', function() {
+                disableEditMode();
+                loadProfile(); // Reset form to original values
+            });
+
+            // Save button
+            document.getElementById('profileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProfile();
+            });
+
+            // Photo edit button
+            document.getElementById('editPhotoBtn').addEventListener('click', function() {
+                const uploadSection = document.getElementById('photoUploadSection');
+                uploadSection.style.display = uploadSection.style.display === 'none' ? 'block' : 'none';
+            });
+
+            // Photo input
+            document.getElementById('photoInput').addEventListener('change', handlePhotoUpload);
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                sessionStorage.removeItem('user');
+                localStorage.removeItem('user');
+                window.location.href = 'login.html';
+            });
+
+            // Dark mode toggle
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const body = document.body;
+
+            // Check for saved theme preference or default to light mode
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            body.classList.add(currentTheme + '-mode');
+
+            // Update button icon based on current theme
+            updateToggleIcon(currentTheme);
+
+            darkModeToggle.addEventListener('click', function() {
+                const currentTheme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+                body.classList.remove(currentTheme + '-mode');
+                body.classList.add(newTheme + '-mode');
+
+                localStorage.setItem('theme', newTheme);
+                updateToggleIcon(newTheme);
+            });
+
+            function updateToggleIcon(theme) {
+                const icon = darkModeToggle.querySelector('i');
+                if (theme === 'dark') {
+                    icon.className = 'bi bi-moon-fill';
+                } else {
+                    icon.className = 'bi bi-moon-stars';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

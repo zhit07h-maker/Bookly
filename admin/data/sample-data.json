@@ -1,0 +1,79 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "username": "manager",
+      "password": "manager456",
+      "role": "manager"
+    },
+    {
+      "username": "staff",
+      "password": "staff789",
+      "role": "staff"
+    },
+    {
+      "username": "john_doe",
+      "password": "user123",
+      "role": "user"
+    }
+  ],
+  "products": [
+    {
+      "name": "Premium Book Collection",
+      "price": "2999.99",
+      "desc": "A curated collection of bestselling books across various genres",
+      "image": null
+    },
+    {
+      "name": "Digital Reading Subscription",
+      "price": "499.99",
+      "desc": "Monthly subscription for unlimited access to digital books",
+      "image": null
+    },
+    {
+      "name": "Bookmarks Set",
+      "price": "199.99",
+      "desc": "Beautiful handcrafted bookmarks made from premium materials",
+      "image": null
+    },
+    {
+      "name": "Reading Light",
+      "price": "899.99",
+      "desc": "Adjustable LED reading light with multiple brightness settings",
+      "image": null
+    },
+    {
+      "name": "Book Stand",
+      "price": "1299.99",
+      "desc": "Ergonomic wooden book stand for comfortable reading",
+      "image": null
+    },
+    {
+      "name": "Literary Magazine Subscription",
+      "price": "799.99",
+      "desc": "Annual subscription to premium literary magazine",
+      "image": null
+    },
+    {
+      "name": "Notebook Set",
+      "price": "399.99",
+      "desc": "Set of 3 premium notebooks for book reviews and notes",
+      "image": null
+    },
+    {
+      "name": "Book Club Membership",
+      "price": "1999.99",
+      "desc": "Annual membership to exclusive book club with monthly selections",
+      "image": null
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2024-01-01T00:00:00.000Z",
+    "description": "Sample data for Bookly Admin Dashboard testing"
+  }
+}

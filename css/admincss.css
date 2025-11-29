@@ -1,0 +1,12 @@
+body {
+  font-family: Arial, sans-serif;
+}
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+.product-card img {
+  max-width: 100%;
+  height: auto;
+}

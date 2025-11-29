@@ -1,0 +1,41 @@
+Full Website Use Case Diagram Plan and Description
+
+Actors:
+- Guest: A visitor who is not logged in.
+- Registered User: A user who has registered and logged in.
+- Admin: A user with administrative privileges.
+
+Use Cases:
+
+Guest:
+- Browse Homepage: View featured, best selling, latest, and on sale books.
+- Browse Shop: View product catalog with filtering, sorting, and searching.
+- View Product Details: See detailed information about a product.
+- Register: Create a new user account.
+- Login: Authenticate to access user features.
+
+Registered User (inherits Guest use cases plus):
+- Add to Cart: Add products to shopping cart.
+- Add to Wishlist: Add products to wishlist.
+- View/Edit Profile: Manage personal profile information.
+- Logout: End user session.
+
+Admin (inherits Registered User use cases plus):
+- Admin Login: Authenticate as admin.
+- Manage Users: Add, edit, remove normal users.
+- Manage Admins: Add, edit, remove admin users.
+- Manage Products: Add, edit, remove products in inventory.
+- View Admin Dashboard: Access admin control panel.
+- Logout: End admin session.
+
+Relationships:
+- Registered User extends Guest.
+- Admin extends Registered User.
+
+Notes:
+- Role-based access control is enforced at login.
+- Data persistence is handled via localStorage and sessionStorage.
+- Admin dashboard provides CRUD operations for users, admins, and products.
+- User and admin sessions are managed separately.
+
+This plan covers the full website including the admin page as requested.

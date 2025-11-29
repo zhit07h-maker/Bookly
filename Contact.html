@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  <title>Contact Us - Bookly</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="logo1.png" />
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="author" content="">
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+   
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+
+
+
+  </head>
+  <style>
+	/* Fade-in Animation Styles */
+	.fade-in {
+		opacity: 0;
+		transform: translateY(30px);
+		transition: opacity 0.8s ease, transform 0.8s ease;
+	}
+
+	.fade-in.visible {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.re-option.copy:hover {
+		color: #28a745;
+	}
+
+	/* Magic Social Share Menu Styles */
+	/* Fixed Social Icons in Footer Styles */
+	.fixed-social-icons {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.social-icon-row {
+		display: flex;
+		gap: 15px;
+		justify-content: center;
+	}
+
+	.social-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 45px;
+		height: 45px;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.1);
+		color: #fff;
+		text-decoration: none;
+		transition: all 0.3s ease;
+		backdrop-filter: blur(10px);
+		border: 1px solid rgba(255, 255, 255, 0.2);
+	}
+
+	.social-icon:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+		background: rgba(255, 255, 255, 0.2);
+	}
+
+	.social-icon ion-icon {
+		font-size: 1.5rem;
+	}
+
+	/* Dark Mode Styles for Fixed Footer Social Icons */
+	.dark-mode .social-icon {
+		background: rgba(255, 107, 107, 0.1);
+		border: 1px solid rgba(255, 107, 107, 0.3);
+		color: #ff6b6b;
+	}
+
+	.dark-mode .social-icon:hover {
+		background: rgba(255, 107, 107, 0.2);
+		box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+		transform: translateY(-3px) scale(1.1);
+	}
+
+	.dark-mode .footer-social-share h6 {
+		color: #ff6b6b;
+		text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+	}
+
+	/* Responsive Design for Fixed Social Icons */
+	@media (max-width: 768px) {
+		.social-icon-row {
+			gap: 10px;
+		}
+
+		.social-icon {
+			width: 40px;
+			height: 40px;
+		}
+
+		.social-icon ion-icon {
+			font-size: 1.2rem;
+		}
+
+		.fixed-social-icons {
+			gap: 8px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.social-icon-row {
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+
+		.social-icon {
+			width: 35px;
+			height: 35px;
+		}
+
+		.social-icon ion-icon {
+			font-size: 1rem;
+		}
+	}
+
+
+
+	/* Enhanced Social Share Menu Animations */
+	@keyframes slideIn {
+		from { transform: translateX(100%); opacity: 0; }
+		to { transform: translateX(0); opacity: 1; }
+	}
+
+	@keyframes slideOut {
+		from { transform: translateX(0); opacity: 1; }
+		to { transform: translateX(100%); opacity: 0; }
+	}
+
+	/* Copy feedback notification */
+	.share-feedback {
+		position: fixed;
+		top: 20px;
+		right: 20px;
+		background: #28a745;
+		color: white;
+		padding: 12px 20px;
+		border-radius: 5px;
+		box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+		z-index: 10000;
+		font-family: Arial, sans-serif;
+		font-size: 14px;
+		animation: slideIn 0.3s ease;
+	}
+
+	.share-feedback.remove {
+		animation: slideOut 0.3s ease;
+	}
+
+	/* Magic Social Share Menu Styles - Header Navigation Position */
+	.social-share-menu {
+		position: relative;
+		display: inline-block;
+		z-index: 1000;
+		margin-left: 10px;
+	}
+
+	.social-share-menu .menu {
+		position: absolute;
+		top: 100%;
+		right: 0;
+		width: 200px;
+		height: 200px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-top: 10px;
+		background: transparent;
+	}
+
+	.dark-mode .social-share-menu .menu {
+		background: transparent;
+	}
+
+	.social-share-menu .toggle {
+		position: relative;
+		height: 45px;
+		width: 45px;
+		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		border-radius: 50%;
+		box-shadow: 0 2px 3px rgba(0,0,0,0.15);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #fff;
+		font-size: 1.5rem;
+		cursor: pointer;
+		transition: 1.25s;
+		z-index: 5;
+	}
+
+	.social-share-menu .menu.active .toggle {
+		transform: rotate(360deg);
+		box-shadow: 0 4px 6px rgba(0,0,0,0.15),
+			0 0 0 2px #333,
+			0 0 0 6px #fff;
+	}
+
+	.social-share-menu .menu li {
+		position: absolute;
+		left: 0;
+		list-style: none;
+		transition: 0.5s;
+		transform: rotate(calc(360deg/8 * var(--i)));
+		transform-origin: 100px;
+		scale: 0;
+		transition-delay: calc(0.05s * var(--i));
+	}
+
+	.social-share-menu .menu.active li {
+		scale: 1;
+	}
+
+	.social-share-menu .menu li a {
+		position: relative;
+		display: flex;
+		transform: rotate(calc(360deg/-8 * var(--i)));
+		width: 45px;
+		height: 45px;
+		background-color: #FFF;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		font-size: 1.25rem;
+		color: var(--clr);
+		box-shadow: 0 2px 3px rgba(0,0,0,0.15);
+		transition: 0.5s;
+		text-decoration: none;
+	}
+
+	.social-share-menu .menu li:hover a {
+		font-size: 1.75rem;
+		box-shadow: 0 0 0 2px var(--clr),
+			0 0 0 4px #fff;
+	}
+
+	/* Responsive Design for Header Social Share Menu */
+	@media (max-width: 992px) {
+		.social-share-menu {
+			margin-left: 5px;
+		}
+
+		.social-share-menu .menu {
+			width: 180px;
+			height: 180px;
+			right: -10px; /* Adjust position for smaller screens */
+		}
+
+		.social-share-menu .toggle {
+			height: 40px;
+			width: 40px;
+			font-size: 1.25rem;
+		}
+
+		.social-share-menu .menu li a {
+			width: 40px;
+			height: 40px;
+			font-size: 1rem;
+		}
+
+		.social-share-menu .menu li:hover a {
+			font-size: 1.5rem;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.social-share-menu {
+			display: none; /* Hide on mobile for better navbar space */
+		}
+	}
+
+	/* Ensure menu doesn't interfere with content below */
+	.social-share-menu .menu {
+		max-height: 200px;
+		overflow: hidden;
+	}
+
+	/* Dark Mode Styles */
+	.dark-mode .social-share-menu .toggle {
+		background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+		box-shadow: 0 3px 4px rgba(255,107,107,0.3);
+	}
+
+	.dark-mode .social-share-menu .menu li a {
+		background-color: #2c2c2c;
+		color: var(--clr);
+		box-shadow: 0 3px 4px rgba(0,0,0,0.3);
+	}
+
+	.dark-mode .social-share-menu .menu li:hover a {
+		background-color: var(--clr);
+		color: white;
+		box-shadow: 0 0 0 2px var(--clr),
+			0 0 0 6px #2c2c2c;
+	}
+  </style>
+  <body>
+    <!-- Header Profile Avatar & Dropdown -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom mb-4">
+      <div class="container" style=" padding-right: 0px; margin-right: 0px;">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <img src="logo2.png" alt="Bookly Logo" style="height: 80px; width: 60px;">
+          Shop
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="Contact.html">Contact</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center">
+
+
+            <!-- Magic Social Share Menu - Now in Header -->
+            <div class="social-share-menu" style="display: inline-block; margin-left: 10px;">
+              <div class="menu">
+                <div class="toggle">
+                  <ion-icon name="share-social"></ion-icon>
+                </div>
+
+                <li style="--i:0;--clr:#1877f2">
+                  <a href="https://facebook.com" target="_blank" title="Share on Facebook">
+                    <ion-icon name="logo-facebook"></ion-icon>
+                  </a>
+                </li>
+                <li style="--i:1;--clr:#25d366">
+                  <a href="https://wa.me/" target="_blank" title="Share on WhatsApp">
+                    <ion-icon name="logo-whatsapp"></ion-icon>
+                  </a>
+                </li>
+                <li style="--i:2;--clr:#1da1f2">
+                  <a href="https://twitter.com" target="_blank" title="Share on Twitter">
+                    <ion-icon name="logo-twitter"></ion-icon>
+                  </a>
+                </li>
+                <li style="--i:3;--clr:#28a745">
+                  <a href="#" class="share-option copy" onclick="copyToClipboard()" title="Copy Link">
+                    <ion-icon name="copy"></ion-icon>
+                  </a>
+                </li>
+                <li style="--i:4;--clr:#0a66c2">
+                  <a href="https://linkedin.com" target="_blank" title="Share on LinkedIn">
+                    <ion-icon name="logo-linkedin"></ion-icon>
+                  </a>
+                </li>
+                <li style="--i:5;--clr:#c32aa3">
+                  <a href="https://instagram.com" target="_blank" title="Share on Instagram">
+                    <ion-icon name="logo-instagram"></ion-icon>
+                  </a>
+                </li>
+                <li style="--i:6;--clr:#1b1e21">
+                  <a href="https://github.com" target="_blank" title="Share on GitHub">
+                    <ion-icon name="logo-github"></ion-icon>
+                  </a>
+                </li>
+                <li style="--i:7;--clr:#ff0000">
+                  <a href="https://youtube.com" target="_blank" title="Share on YouTube">
+                    <ion-icon name="logo-youtube"></ion-icon>
+                  </a>
+                </li>
+              </div>
+            </div>
+
+            <!-- Wishlist Dropdown in Navbar -->
+            <li class="wishlist-dropdown dropdown" style="list-style:none; margin-right:10px;">
+              <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                <svg class="wishlist" style="width:22px; height:22px; margin-right:8px; vertical-align:middle;">
+                  <use xlink:href="#heart"></use>
+                </svg>
+              </a>
+              <div class="dropdown-menu animate slide dropdown-menu-start dropdown-menu-lg-end p-3">
+                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="text-primary">Your wishlist</span>
+                  <span class="badge bg-primary rounded-pill">0</span>
+                </h4>
+                <p class="text-muted text-center">Your wishlist is empty</p>
+                <div class="d-flex flex-wrap justify-content-center">
+                  <a href="shop.html" class="w-100 btn btn-primary" type="submit">Continue Shopping</a>
+                </div>
+              </div>
+            </li>
+            <!-- Cart Dropdown in Navbar -->
+            <li class="cart-dropdown dropdown" style="list-style:none;">
+              <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                <svg class="cart" style="width:22px; height:22px; margin-right:8px; vertical-align:middle;">
+                  <use xlink:href="#cart"></use>
+                </svg><span class="fs-6 fw-light">(0)</span>
+              </a>
+              <div class="dropdown-menu animate slide dropdown-menu-start dropdown-menu-lg-end p-3">
+                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="text-primary">Your cart</span>
+                  <span class="badge bg-primary rounded-pill">0</span>
+                </h4>
+                <p class="text-muted text-center">Your cart is empty</p>
+                <div class="d-flex flex-wrap justify-content-center">
+                  <a href="shop.html" class="w-100 btn btn-primary" type="submit">Continue Shopping</a>
+                </div>
+              </div>
+            </li>
+            <!-- Profile Dropdown -->
+            <div id="profileDropdown" class="dropdown me-3" style="display: none;">
+              <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="profileMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                <img id="profileAvatar" src="logo1.png" alt="Profile" class="rounded-circle me-2" width="40" height="40">
+                <span id="profileName" class="fw-semibold"></span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileMenuLink">
+                <li><a class="dropdown-item" href="profile.html">View Profile</a></li>
+                <li><a class="dropdown-item" href="profile.html?edit=true">Edit Profile</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" id="logoutBtn" href="#">Logout</a></li>
+              </ul>
+            </div>
+            <!-- Login Link (shown when not logged in) -->
+            <a href="login.php" class="btn btn-outline-primary me-2" id="loginBtn" style="display: none;">Login</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+      <symbol id="search" xmlns="http://www.w3.org/2000/symbolsvg" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd"
+          d="M11.5 2.75a8.75 8.75 0 1 0 0 17.5a8.75 8.75 0 0 0 0-17.5M1.25 11.5c0-5.66 4.59-10.25 10.25-10.25S21.75 5.84 21.75 11.5c0 2.56-.939 4.902-2.491 6.698l3.271 3.272a.75.75 0 1 1-1.06 1.06l-3.272-3.271A10.21 10.21 0 0 1 11.5 21.75c-5.66 0-10.25-4.59-10.25-10.25"
+          clip-rule="evenodd" />
+      </symbol>
+      <symbol id="user" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd"
+          d="M12 1.25a4.75 4.75 0 1 0 0 9.5a4.75 4.75 0 0 0 0-9.5M8.75 6a3.25 3.25 0 1 1 6.5 0a3.25 3.25 0 0 1-6.5 0M12 12.25c-2.313 0-4.445.526-6.024 1.414C4.42 14.54 3.25 15.866 3.25 17.5v.102c-.001 1.162-.002 2.62 1.277 3.662c.629.512 1.51.877 2.7 1.117c1.192.242 2.747.369 4.773.369s3.58-.127 4.774-.369c1.19-.24 2.07-.605 2.7-1.117c1.279-1.042 1.277-2.5 1.276-3.662V17.5c0-1.634-1.17-2.96-2.725-3.836c-1.58-.888-3.711-1.414-6.025-1.414M4.75 17.5c0-.851.622-1.775 1.961-2.528c1.316-.74 3.184-1.222 5.29-1.222c2.104 0 3.972.482 5.288 1.222c1.34.753 1.961 1.677 1.961 2.528c0 1.308-.04 2.044-.724 2.6c-.37.302-.99.597-2.05.811c-1.057.214-2.502.339-4.476.339c-1.974 0-3.42-.125-4.476-.339c-1.06-.214-1.68-.509-2.05-.81c-.684-.557-.724-1.293-.724-2.601"
+          clip-rule="evenodd" />
+      </symbol>
+      <symbol id="heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd"
+          d="M5.624 4.424C3.965 5.182 2.75 6.986 2.75 9.137c0 2.197.9 3.891 2.188 5.343c1.063 1.196 2.349 2.188 3.603 3.154c.298.23.594.459.885.688c.526.415.995.778 1.448 1.043c.452.264.816.385 1.126.385c.31 0 .674-.12 1.126-.385c.453-.265.922-.628 1.448-1.043c.29-.23.587-.458.885-.687c1.254-.968 2.54-1.959 3.603-3.155c1.289-1.452 2.188-3.146 2.188-5.343c0-2.15-1.215-3.955-2.874-4.713c-1.612-.737-3.778-.542-5.836 1.597a.75.75 0 0 1-1.08 0C9.402 3.882 7.236 3.687 5.624 4.424M12 4.46C9.688 2.39 7.099 2.1 5 3.059C2.786 4.074 1.25 6.426 1.25 9.138c0 2.665 1.11 4.699 2.567 6.339c1.166 1.313 2.593 2.412 3.854 3.382c.286.22.563.434.826.642c.513.404 1.063.834 1.62 1.16c.557.325 1.193.59 1.883.59s1.326-.265 1.883-.59c.558-.326 1.107-.756 1.62-1.16a78.6 78.6 0 0 1 .826-.642c1.26-.97 2.688-2.07 3.854-3.382c1.457-1.64 2.567-3.674 2.567-6.339c0-2.712-1.535-5.064-3.75-6.077c-2.099-.96-4.688-.67-7 1.399"
+          clip-rule="evenodd" />
+      </symbol>
+      <symbol id="cart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd"
+          d="M2.249 2.292a.75.75 0 1 0-.498 1.416l.262.091c.667.235 1.106.39 1.429.549c.303.149.437.27.525.398c.09.132.16.314.2.677c.04.38.041.875.041 1.615V9.76c0 1.453.014 2.5.151 3.3c.146.854.438 1.466.985 2.042c.594.627 1.346.9 2.243 1.026c.858.122 1.948.122 3.293.122h5.406c.742 0 1.366 0 1.87-.062c.537-.065 1.025-.209 1.452-.556c.426-.348.665-.797.837-1.309c.163-.482.289-1.093.439-1.82l.508-2.469l.002-.005l.01-.052c.165-.825.303-1.519.338-2.077c.036-.586-.031-1.164-.413-1.66c-.235-.306-.565-.479-.866-.584a4.617 4.617 0 0 0-1.002-.21c-.687-.076-1.522-.076-2.34-.076H5.667a5.932 5.932 0 0 0-.01-.108c-.054-.497-.17-.95-.453-1.362c-.284-.416-.662-.682-1.102-.899c-.412-.202-.936-.386-1.553-.603zm3.46 4.578h11.38c.856 0 1.61.001 2.205.067c.296.034.517.08.672.134a.56.56 0 0 1 .176.086c.062.082.128.23.102.651c-.027.444-.143 1.036-.321 1.926v.002l-.5 2.42c-.16.783-.27 1.303-.399 1.688c-.123.366-.239.523-.364.625c-.125.102-.303.184-.685.23c-.404.05-.935.051-1.734.051h-5.303c-1.417 0-2.4-.002-3.14-.107c-.716-.101-1.093-.285-1.366-.573c-.32-.338-.493-.668-.595-1.263c-.11-.65-.129-1.558-.129-3.047zM7.5 21.75a2.25 2.25 0 1 1 0-4.5a2.25 2.25 0 0 1 0 4.5m-.75-2.25a.75.75 0 1 0 1.5 0a.75.75 0 0 0-1.5 0m9.75 2.25a2.25 2.25 0 1 1 0-4.5a2.25 2.25 0 0 1 0 4.5m-.75-2.25a.75.75 0 1 0 1.5 0a.75.75 0 0 0-1.5 0"
+          clip-rule="evenodd" />
+      </symbol>
+      <symbol xmlns="http://www.w3.org/2000/svg" id="navbar-icon" viewBox="0 0 16 16">
+        <path
+          d="M14 10.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 .5-.5zm0-3a.5.5 0 0 0-.5-.5h-7a.5.5 0 0 0 0 1h7a.5.5 0 0 0 .5-.5zm0-3a.5.5 0 0 0-.5-.5h-11a.5.5 0 0 0 0 1h11a.5.5 0 0 0 .5-.5z" />
+      </symbol>
+    </svg>
+
+    <!-- Contact Us Section -->
+    <section id="contact-us" class="padding-large" style="position: relative; color: white; padding-top: 7em; padding-bottom: 7em;">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center mb-5">
+            <h2 class="section-title display-4 mb-4 contact-title-bg" style="-webkit-text-fill-color: #c5843b;"><b>Contact Us<b></h2>
+            <p class="lead" style="-webkit-text-fill-color: #c5843b;">We'd love to hear from you. Get in touch with us for any questions, suggestions, or just to say hello!</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-8 mb-5 fade-in" id="contactFormAnim">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body p-5">
+                <h4 class="card-title mb-4">Send us a Message</h4>
+                <form id="contactForm">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="firstName" class="form-label">First Name</label>
+                      <input type="text" class="form-control" id="firstName" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="lastName" class="form-label">Last Name</label>
+                      <input type="text" class="form-control" id="lastName" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="email" class="form-label">Email Address</label>
+                      <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="subject" class="form-label">Subject</label>
+                      <input type="text" class="form-control" id="subject" required>
+                    </div>
+                    <div class="col-12">
+                      <label for="message" class="form-label">Message</label>
+                      <textarea class="form-control" id="message" rows="5" required></textarea>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 fade-in" id="contactInfoAnim">
+            <div class="contact-info">
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="icon-box bg-primary text-white rounded-circle me-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                      <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <div>
+                      <h5 class="mb-1">Address</h5>
+                      <p class="text-muted mb-0" style="-webkit-text-fill-color: #c5843b;">123 Book Street<br>Literary District, City 12345</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="icon-box bg-success text-white rounded-circle me-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                      <i class="bi bi-telephone"></i>
+                    </div>
+                    <div>
+                      <h5 class="mb-1">Phone</h5>
+                      <p class="text-muted mb-0" style="-webkit-text-fill-color: #c5843b;">+91 98765 43210<br>+91 98765 43211</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="icon-box bg-info text-white rounded-circle me-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                      <i class="bi bi-envelope"></i>
+                    </div>
+                    <div>
+                      <h5 class="mb-1">Email</h5>
+                      <p class="text-muted mb-0"  style="-webkit-text-fill-color: #c5843b;">info@bookly.com<br>support@bookly.com</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <br> <br>
+
+    <!-- Business Hours Section -->
+    <section id="business-hours" class="padding-large bg-light" style="background-image: url('images/contact_dark.jpg'); background-size: cover; background-position: center;">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center mb-5">
+            <h2 class="section-title display-5 mb-4" style="-webkit-text-fill-color: #6a90dc;">Business Hours</h2>
+            <p class="lead" style="-webkit-text-fill-color: #6a90dc;">Visit us during our operating hours or contact us anytime online.</p>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body p-5">
+                <div class="hours-list">
+                  <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                    <span class="fw-semibold">Monday - Friday</span>
+                    <span class="text-muted" style="-webkit-text-fill-color: #c5843b;">9:00 AM - 8:00 PM</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                    <span class="fw-semibold">Saturday</span>
+                    <span class="text-muted" style="-webkit-text-fill-color: #c5843b;">10:00 AM - 6:00 PM</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                    <span class="fw-semibold">Sunday</span>
+                    <span class="text-muted" style="-webkit-text-fill-color: #c5843b;">12:00 PM - 5:00 PM</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-center py-3">
+                    <span class="fw-semibold">Holidays</span>
+                    <span class="text-muted" style="-webkit-text-fill-color: #c5843b;">Closed</span>
+                  </div>
+                </div>
+                <div class="mt-5 p-2 bg-primary bg-opacity-10 rounded" >
+                  <p class="mb-0 text-center" style="-webkit-text-fill-color: #c5843b;">
+                    <i class="bi bi-info-circle me-2" style="-webkit-text-fill-color: #c5843b;"></i>
+                    Online orders are processed 24/7
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="padding-large">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center mb-5">
+            <h2 class="section-title display-5 mb-4" style="-webkit-text-fill-color: #6a90dc;">Frequently Asked Questions</h2>
+            <p class="lead" style="-webkit-text-fill-color: #6a90dc;">Find answers to common questions about our services and policies.</p>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item border-0 shadow-sm mb-3">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    How long does shipping take?
+                  </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body" style="background-color: #a395dadf;">
+                    We offer standard shipping (3-5 business days) and express shipping (1-2 business days). All orders are processed within 24 hours of placement.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item border-0 shadow-sm mb-3">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    What is your return policy?
+                  </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    We accept returns within 30 days of purchase. Books must be in original condition. Return shipping is free for defective items.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item border-0 shadow-sm mb-3">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    Do you offer international shipping?
+                  </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Yes, we ship to most countries worldwide. International shipping rates and delivery times vary by destination.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item border-0 shadow-sm mb-3">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                    Can I track my order?
+                  </button>
+                </h2>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    Yes, you'll receive a tracking number via email once your order ships. You can track your package on our website or the carrier's site.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+   <footer id="footer" class="bg-dark text-white padding-large">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="footer-menu">
+              <img src="logo2.png" class="logo" style="height:130px;width:100px;">
+              <p class="mb-4 text-white-50">Your premier destination for books, knowledge, and literary adventures. Connecting readers with their perfect books since day one.</p>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-4">
+            <div class="footer-menu">
+              <h5 class="widget-title mb-3">Quick Links</h5>
+              <ul class="menu-list list-unstyled">
+                <li class="menu-item mb-2">
+                  <a href="index.html" class="text-white-50">Home</a>
+                </li>
+                <li class="menu-item mb-2">
+                  <a href="about.html" class="text-white-50">About</a>
+                </li>
+                <li class="menu-item mb-2">
+                  <a href="shop.html" class="text-white-50">Shop</a>
+                </li>
+                <li class="menu-item mb-2">
+                  <a href="Contact.html" class="text-white-50">Contact</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="footer-menu">
+              
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <div class="footer-menu">
+              <h5 class="widget-title mb-3">Contact Info</h5>
+              <div class="contact-info">
+                <p class="mb-2 text-white-50">
+                  <i class="bi bi-geo-alt me-2"></i>
+                  123 Book Street, Literary District
+                </p>
+                <p class="mb-2 text-white-50">
+                  <i class="bi bi-telephone me-2"></i>
+                  +91 98765 43210
+                </p>
+                <p class="mb-2 text-white-50">
+                  <i class="bi bi-envelope me-2"></i>
+                  info@bookly.com
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <div class="footer-social-share">
+              <h6 class="text-white mb-3">Follow Us & Share:</h6>
+              <div class="fixed-social-icons">
+                <div class="social-icon-row">
+                  <a href="https://facebook.com" target="_blank" class="social-icon" title="Share on Facebook">
+                    <ion-icon name="logo-facebook"></ion-icon>
+                  </a>
+                  <a href="https://wa.me/" target="_blank" class="social-icon" title="Share on WhatsApp">
+                    <ion-icon name="logo-whatsapp"></ion-icon>
+                  </a>
+                  <a href="https://twitter.com" target="_blank" class="social-icon" title="Share on Twitter">
+                    <ion-icon name="logo-twitter"></ion-icon>
+                  </a>
+                  <a href="https://reddit.com" target="_blank" class="social-icon" title="Share on Reddit">
+                    <ion-icon name="logo-reddit"></ion-icon>
+                  </a>
+                </div>
+                <div class="social-icon-row">
+                  <a href="https://linkedin.com" target="_blank" class="social-icon" title="Share on LinkedIn">
+                    <ion-icon name="logo-linkedin"></ion-icon>
+                  </a>
+                  <a href="https://instagram.com" target="_blank" class="social-icon" title="Share on Instagram">
+                    <ion-icon name="logo-instagram"></ion-icon>
+                  </a>
+                  <a href="https://github.com" target="_blank" class="social-icon" title="Share on GitHub">
+                    <ion-icon name="logo-github"></ion-icon>
+                  </a>
+                  <a href="https://youtube.com" target="_blank" class="social-icon" title="Share on YouTube">
+                    <ion-icon name="logo-youtube"></ion-icon>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <a href="admin1.html" class="text-white-50 text-decoration-none">
+              <i class="bi bi-gear me-1"></i>Admin Panel
+            </a>
+          </div>
+        </div>
+      </div>
+       <hr class="my-4">
+        <div class="text-center text-white-50">
+          © 2025 Hit or Statirnore. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/jquery-1.11.0.min.js"></script>
+     <script src="js/share.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+    <script type="text/javascript" src="js/script.js"></script>
+    <script type="text/javascript" src="js/product-renderer.js"></script>
+    <script type="text/javascript" src="js/contactscript.js"></script>
+    <script type="text/javascript" src="js/enhanced-share.js"></script>
+
+    <script>
+    
+
+         
+    </script>
+
+    <!-- IonIcons for Social Share Menu -->
+    <script src='https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js'></script>
+    <script src='https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js'></script>
+  </body>
+</html>
